@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Octopus | Premium Footwear & Gear</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        FREE DELIVERY IN SELIBE PHIKWE ON ORDERS OVER P500
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Octo<span>pus</span>.</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for Jordans, Airforce, Timberlands...">
+                <button>Search</button>
+            </div>
+            <div class="nav-icons">
+                <i class="fa-regular fa-user"></i>
+                <div class="cart-icon" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="mega-menu-bar">
+            <a href="shop.html">Sneakers</a>
+            <a href="shop.html">Basketball</a>
+            <a href="shop.html">Boots</a>
+            <a href="shop.html">Sports Gear</a>
+            <a href="shop.html">Jerseys & Jorts</a>
+            <a href="shop.html">Caps</a>
+            <a href="shop.html" style="color:#e63946;">Sale</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>All Dressed Up. Or Ready to Ball.</h1>
+            <p>The latest drops. Jordans, Airforce 1's, Timberlands, and premium sports gear right here in Selibe Phikwe.</p>
+            <a href="shop.html" class="btn">Shop The Collection</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="product-grid" id="home-product-grid">
+            <!-- Products will be injected here via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Cart items go here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">P0.00</span>
+            </div>
+            <button class="btn" style="width: 100%;" onclick="checkoutWhatsApp()">Checkout via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- Cookie Popup -->
+    <div class="cookie-popup" id="cookie-popup">
+        <p>We use cookies to improve your experience on Octopus. By clicking "Accept", you agree to our use of cookies.</p>
+        <div class="cookie-btns">
+            <button class="btn-accept" onclick="acceptCookies()">Accept</button>
+            <button class="btn-reject" onclick="rejectCookies()">Reject</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/26771234567?text=Hello%20Octopus%20Store!%20I%20have%20an%20inquiry." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Octopus Store</h4>
+                <ul>
+                    <li>Selibe Phikwe, Botswana</li>
+                    <li>Mon-Fri: 8am - 6pm</li>
+                    <li>Sat: 9am - 4pm</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li>Men's Sneakers</li>
+                    <li>Sports Jerseys</li>
+                    <li>Accessories</li>
+                    <li>Bats & Cue Sticks</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li>Returns</li>
+                    <li>Shipping Info</li>
+                    <li>Contact Us</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2023 Octopus Store. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
