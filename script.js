@@ -1,5 +1,4 @@
 // --- MASTER PRODUCT DATABASE ---
-// Extended with more shoes, gear, caps, and your specific jacket image.
 const allProducts = [
     // --- SNEAKERS ---
     { id: 1, category: "sneakers", name: "Air Jordan 1 Retro High", brand: "Nike", price: 2499.00, image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?q=80&w=800&auto=format&fit=crop" },
@@ -25,6 +24,7 @@ const allProducts = [
     // --- JERSEYS & JORTS ---
     { id: 14, category: "jerseys", name: "Retro Basketball Jersey", brand: "Octopus Sports", price: 599.00, image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=800&auto=format&fit=crop" },
     { id: 15, category: "jerseys", name: "Athletic Jorts", brand: "Octopus", price: 450.00, image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=800&auto=format&fit=crop" },
+    // YOUR SPECIFIC JACKET IMAGE
     { id: 16, category: "jerseys", name: "Premium Varsity Jacket", brand: "Octopus", price: 1500.00, image: "https://th.bing.com/th/id/OIP.KUa1fFqkIQPg4FBnblljlAHaF8?w=226&h=190&c=7&r=0&o=7&pid=1.7&rm=3" },
     { id: 17, category: "jerseys", name: "Fleece Sweatpants", brand: "Octopus", price: 400.00, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop" },
 
@@ -33,15 +33,13 @@ const allProducts = [
     { id: 19, category: "caps", name: "Snapback Sports Cap", brand: "Mitchell & Ness", price: 400.00, image: "https://images.unsplash.com/photo-1575428652377-a2d80e2277fc?q=80&w=800&auto=format&fit=crop" },
 
     // --- SALE ---
-    { id: 20, category: "sale", name: "Air Max 270 (Clearance)", brand: "Nike", price: 999.00, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop" },
-    { id: 21, category: "sale", name: "Old School Canvas Sneakers", brand: "Vans", price: 499.00, image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=800&auto=format&fit=crop" }
+    { id: 20, category: "sale", name: "Air Max 270 (Clearance)", brand: "Nike", price: 999.00, oldPrice: 1899.00, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop" },
+    { id: 21, category: "sale", name: "Old School Canvas Sneakers", brand: "Vans", price: 499.00, oldPrice: 899.00, image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=800&auto=format&fit=crop" }
 ];
 
-// --- CART LOGIC ---
 let cart = JSON.parse(localStorage.getItem('octopusCart')) || [];
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Detect which page we are on
     const path = window.location.pathname;
     const urlParams = new URLSearchParams(window.location.search);
     const categoryType = urlParams.get('type');
@@ -50,73 +48,103 @@ document.addEventListener('DOMContentLoaded', () => {
         renderFeaturedProducts();
     } else if (path.includes('category.html') && categoryType) {
         renderCategoryPage(categoryType);
-    } else if (path.includes('shop.html')) {
-        renderAllProducts();
     }
-
     updateCartUI();
     checkCookies();
 });
 
-// --- RENDER FUNCTIONS ---
-function createProductHTML(product) {
-    return `
+// --- CUSTOM LAYOUTS PER CATEGORY ---
+function renderCategoryPage(type) {
+    const titleElement = document.getElementById('category-title');
+    const bannerElement = document.getElementById('category-banner');
+    const grid = document.getElementById('shop-product-grid');
+    
+    if (!grid) return;
+
+    // 1. Filter Products
+    const products = allProducts.filter(p => p.category === type);
+
+    // 2. Set Layout & Title based on category
+    if (type === 'sale') {
+        titleElement.innerText = "🔥 SPECIAL OFFERS";
+        titleElement.style.color = "#e63946";
+        bannerElement.innerHTML = `<div style="background: #e63946; color: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
+            <h2>Massive Clearance Sale!</h2>
+            <p>Up to 50% off selected items. While stocks last.</p>
+        </div>`;
+    } 
+    else if (type === 'jerseys') {
+        titleElement.innerText = "Jerseys, Jorts & Jackets";
+        bannerElement.innerHTML = `<div style="display: flex; background: #222; color: white; border-radius: 8px; overflow: hidden; margin-bottom: 30px;">
+            <div style="flex: 1; padding: 40px;">
+                <h2 style="font-size: 32px; margin-bottom: 10px;">The Varsity Collection</h2>
+                <p>Fresh Jerseys, Comfy Jorts, and Premium Jackets for the winter.</p>
+            </div>
+            <div style="flex: 1; background: url('https://th.bing.com/th/id/OIP.KUa1fFqkIQPg4FBnblljlAHaF8?w=226&h=190&c=7&r=0&o=7&pid=1.7&rm=3') center/cover; min-height: 200px;"></div>
+        </div>`;
+    }
+    else if (type === 'sports-gear') {
+        titleElement.innerText = "Professional Sports Gear";
+        bannerElement.innerHTML = `<p style="font-size: 18px; color: #555; margin-bottom: 20px; font-style: italic;">"Equip yourself like a pro." - Bats, Cues, Bags & more.</p>`;
+    }
+    else if (type === 'sneakers') {
+        titleElement.innerText = "Sneaker Culture";
+        bannerElement.innerHTML = ""; // Clean look
+    }
+    else {
+        titleElement.innerText = type.replace('-', ' ').toUpperCase();
+        bannerElement.innerHTML = "";
+    }
+
+    // 3. Render Products with specific HTML variations
+    grid.innerHTML = products.map(product => {
+        // Special Sale Styling
+        if (type === 'sale') {
+            return `
+            <div class="product-card" style="border: 2px solid #e63946; position: relative;">
+                <span style="position: absolute; top: 10px; left: 10px; background: #e63946; color: white; padding: 5px 10px; font-size: 12px; font-weight: bold; border-radius: 4px;">SALE</span>
+                <img src="${product.image}" class="product-image" style="margin-top: 20px;">
+                <p class="product-brand">${product.brand}</p>
+                <h3 class="product-name">${product.name}</h3>
+                <p class="product-price"><span style="text-decoration: line-through; color: #777; font-size: 14px; margin-right: 10px;">P${product.oldPrice.toFixed(2)}</span> P${product.price.toFixed(2)}</p>
+                <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+            </div>`;
+        }
+        
+        // Standard Styling for everything else
+        return `
         <div class="product-card">
-            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <img src="${product.image}" class="product-image">
             <p class="product-brand">${product.brand}</p>
             <h3 class="product-name">${product.name}</h3>
             <p class="product-price">P${product.price.toFixed(2)}</p>
             <button class="add-to-cart" onclick="addToCart(${product.id})">Add to Cart</button>
-        </div>
-    `;
+        </div>`;
+    }).join('');
 }
 
+// --- REMAINING CART LOGIC (UNCHANGED) ---
 function renderFeaturedProducts() {
     const grid = document.getElementById('home-product-grid');
     if (grid) {
-        // Just show the first 4 sneakers on the homepage
         const featured = allProducts.filter(p => p.category === 'sneakers').slice(0, 4);
-        grid.innerHTML = featured.map(createProductHTML).join('');
+        grid.innerHTML = featured.map(p => `
+            <div class="product-card">
+                <img src="${p.image}" class="product-image">
+                <p class="product-brand">${p.brand}</p>
+                <h3 class="product-name">${p.name}</h3>
+                <p class="product-price">P${p.price.toFixed(2)}</p>
+                <button class="add-to-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+        `).join('');
     }
 }
 
-function renderAllProducts() {
-    const grid = document.getElementById('shop-product-grid');
-    if (grid) grid.innerHTML = allProducts.map(createProductHTML).join('');
-}
-
-function renderCategoryPage(type) {
-    // 1. Change the page title
-    const titleElement = document.getElementById('category-title');
-    if (titleElement) {
-        const formattedTitle = type.replace('-', ' ').toUpperCase();
-        titleElement.innerText = formattedTitle;
-    }
-
-    // 2. Filter and show products
-    const grid = document.getElementById('shop-product-grid');
-    if (grid) {
-        const filteredProducts = allProducts.filter(p => p.category === type);
-        
-        if (filteredProducts.length === 0) {
-            grid.innerHTML = `<p>No products found in this category yet.</p>`;
-        } else {
-            grid.innerHTML = filteredProducts.map(createProductHTML).join('');
-        }
-    }
-}
-
-// --- CART FUNCTIONS ---
 function addToCart(id) {
     const product = allProducts.find(p => p.id === id);
     const existingItem = cart.find(item => item.id === id);
-
-    if (existingItem) {
-        existingItem.quantity += 1;
-    } else {
-        cart.push({ ...product, quantity: 1 });
-    }
-
+    if (existingItem) { existingItem.quantity += 1; } 
+    else { cart.push({ ...product, quantity: 1 }); }
     saveCart();
     updateCartUI();
     document.getElementById('cart-modal').classList.add('open');
@@ -126,7 +154,6 @@ function updateCartUI() {
     const cartCount = document.getElementById('cart-count');
     const cartItemsContainer = document.getElementById('cart-items-container');
     const cartTotalPrice = document.getElementById('cart-total-price');
-
     if (!cartCount) return;
 
     const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -153,7 +180,6 @@ function updateCartUI() {
             `;
         }).join('');
     }
-
     if(cartTotalPrice) cartTotalPrice.innerText = `P${totalPrice.toFixed(2)}`;
 }
 
@@ -163,37 +189,24 @@ function removeFromCart(id) {
     updateCartUI();
 }
 
-function saveCart() {
-    localStorage.setItem('octopusCart', JSON.stringify(cart));
-}
+function saveCart() { localStorage.setItem('octopusCart', JSON.stringify(cart)); }
 
-// --- WHATSAPP CHECKOUT ---
 function checkoutWhatsApp() {
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-
-    const phoneNumber = "26771234567"; // REPLACE WITH YOUR NUMBER
+    if (cart.length === 0) { alert("Your cart is empty!"); return; }
+    const phoneNumber = "26771234567"; // YOUR NUMBER
     let message = "Hello Octopus Store! I would like to order:\n\n";
-    
     let total = 0;
     cart.forEach(item => {
         message += `- ${item.quantity}x ${item.name} (P${item.price.toFixed(2)})\n`;
         total += item.price * item.quantity;
     });
-
     message += `\n*Total: P${total.toFixed(2)}*\n\nPlease let me know how to proceed.`;
-
-    const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
 }
 
-// --- UI & COOKIES ---
 const cartBtn = document.getElementById('cart-btn');
 const closeCartBtn = document.getElementById('close-cart');
 const cartModal = document.getElementById('cart-modal');
-
 if (cartBtn) cartBtn.addEventListener('click', () => cartModal.classList.add('open'));
 if (closeCartBtn) closeCartBtn.addEventListener('click', () => cartModal.classList.remove('open'));
 
@@ -203,13 +216,5 @@ function checkCookies() {
         setTimeout(() => { cookiePopup.style.display = 'block'; }, 1500);
     }
 }
-
-function acceptCookies() {
-    localStorage.setItem('octopusCookies', 'accepted');
-    document.getElementById('cookie-popup').style.display = 'none';
-}
-
-function rejectCookies() {
-    localStorage.setItem('octopusCookies', 'rejected');
-    document.getElementById('cookie-popup').style.display = 'none';
-}
+function acceptCookies() { localStorage.setItem('octopusCookies', 'accepted'); document.getElementById('cookie-popup').style.display = 'none'; }
+function rejectCookies() { localStorage.setItem('octopusCookies', 'rejected'); document.getElementById('cookie-popup').style.display = 'none'; }
