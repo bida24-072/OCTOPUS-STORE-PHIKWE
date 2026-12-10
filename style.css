@@ -285,3 +285,37 @@ footer {
     transition: 0.2s;
 }
 .whatsapp-float:hover { transform: scale(1.1); }
+
+/* --- HORIZONTAL PRODUCT SLIDER (HOMEPAGE) --- */
+.slider-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding-bottom: 20px; /* Space for scrollbar */
+    scrollbar-width: thin; /* Firefox */
+}
+
+/* Customize Scrollbar for Chrome/Safari */
+.slider-container::-webkit-scrollbar {
+    height: 8px;
+}
+.slider-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+.slider-container::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+.slider-container::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* Adjust product cards inside the slider */
+.slider-container .product-card {
+    min-width: 280px; /* Fixed width so they line up side-by-side */
+    max-width: 280px;
+    scroll-snap-align: start; /* Snaps perfectly into place when scrolling */
+    flex-shrink: 0;
+}
