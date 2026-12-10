@@ -24,7 +24,6 @@ const allProducts = [
     // --- JERSEYS & JORTS ---
     { id: 14, category: "jerseys", name: "Retro Basketball Jersey", brand: "Octopus Sports", price: 599.00, image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=800&auto=format&fit=crop" },
     { id: 15, category: "jerseys", name: "Athletic Jorts", brand: "Octopus", price: 450.00, image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=800&auto=format&fit=crop" },
-    // YOUR SPECIFIC JACKET IMAGE
     { id: 16, category: "jerseys", name: "Premium Varsity Jacket", brand: "Octopus", price: 1500.00, image: "https://th.bing.com/th/id/OIP.KUa1fFqkIQPg4FBnblljlAHaF8?w=226&h=190&c=7&r=0&o=7&pid=1.7&rm=3" },
     { id: 17, category: "jerseys", name: "Fleece Sweatpants", brand: "Octopus", price: 400.00, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop" },
 
@@ -127,7 +126,9 @@ function renderCategoryPage(type) {
 function renderFeaturedProducts() {
     const grid = document.getElementById('home-product-grid');
     if (grid) {
-        const featured = allProducts.filter(p => p.category === 'sneakers').slice(0, 4);
+        // Changed to show 8 products instead of 4 so there is enough to slide through
+        const featured = allProducts.filter(p => p.category === 'sneakers' || p.category === 'basketball').slice(0, 8);
+        
         grid.innerHTML = featured.map(p => `
             <div class="product-card">
                 <img src="${p.image}" class="product-image">
